@@ -179,7 +179,7 @@ Class-level (cross-field) — nest in `UIForm` with `value="#{bean}"`. Can be pl
 ```xml
 <h:inputText value="#{bean.product.item}" />
 <h:inputText value="#{bean.product.order}" />
-<o:validateBean value="#{bean.product}" showMessageFor="@violating" />
+<o:validateBean value="#{bean.product}" showMessageFor="@violating @global" />
 ```
 
 Cascading with `@Valid` (since OmniFaces 3.8) — validates the parent bean and cascades into annotated nested objects:
@@ -197,7 +197,7 @@ Attributes:
 - **`disabled`**: disables bean validation for the enclosing component.
 - **`method`**: `validateCopy` (default, validates on a copy) or `validateActual` (validates the actual bean during Update Model Values — use when the bean cannot be copied; trade-off: invalid values remain in the model, check `FacesContext.isValidationFailed()` in the action method).
 - **`copier`**: custom `org.omnifaces.util.copier.Copier` implementation. Default tries in order: `Cloneable` -> `Serializable` -> copy constructor -> no-arg constructor.
-- **`showMessageFor`**: `@form` (default), `@all`, `@global`, `@violating` (maps messages to the specific violating input components), or space-separated client IDs.
+- **`showMessageFor`**: `@form` (default), `@all`, `@global`, `@violating` (maps messages to the specific violating input components), or space-separated client IDs. A violation whose property path matches no input in the form is neither shown nor treated as a failure, so the submit goes through; that includes a property constraint such as an `@AssertTrue` getter, which has a property path no input is bound to. A real class-level constraint matches all inputs bound to the validated bean. Since OmniFaces 3.14.28, 4.7.17 and 5.5.6 a fallback can follow, e.g. `@violating @global`, which shows unmatched violations and fails validation; it then takes the class-level violations as well. The `@violating @global` examples require those versions.
 - **`messageFormat`** (since OmniFaces 3.12): custom format string; `{0}` = error message, `{1}` = field labels.
 
 ### <o:requiredCheckboxValidator>

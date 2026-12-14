@@ -140,7 +140,7 @@ Validators run AFTER successful conversion. Multiple validators on a single comp
 - **When OmniFaces is available, ALWAYS prefer `<o:validateBean>` over `<f:validateWholeBean>`** — it is more flexible and powerful:
   - Works per-command (nest in `UICommand`) or per-form, not just per-form.
   - Supports `@jakarta.validation.Valid` for cascading validation on nested properties.
-  - `showMessageFor` attribute controls where messages appear: `@form` (default), `@all`, `@global`, `@violating` (maps messages to the violating input components), or specific client IDs.
+  - `showMessageFor` attribute controls where messages appear: `@form` (default), `@all`, `@global`, `@violating` (maps messages to the violating input components), or specific client IDs. A violation whose property path matches no input in the form is neither shown nor treated as a failure, so the submit goes through; that includes a property constraint such as an `@AssertTrue` getter, which has a property path no input is bound to. A real class-level constraint matches all inputs bound to the validated bean. Since OmniFaces 3.14.28, 4.7.17 and 5.5.6 a fallback can follow, e.g. `@violating @global`, which shows unmatched violations and fails validation; it then takes the class-level violations as well. The `@violating @global` examples require those versions.
   - `method` attribute: `validateCopy` (default, validates on a copy) or `validateActual` (validates on the actual bean during Update Model Values — use when the bean cannot be copied).
   - `copier` attribute for custom bean copy strategy.
   - `messageFormat` attribute for custom message formatting.
@@ -157,7 +157,7 @@ Validators run AFTER successful conversion. Multiple validators on a single comp
       </h:inputText>
       <h:commandButton value="Submit" action="#{booking.save}" />
       <h:messages />
-      <o:validateBean value="#{booking.period}" showMessageFor="@violating" />
+      <o:validateBean value="#{booking.period}" showMessageFor="@violating @global" />
   </h:form>
   ```
 - Fallback example with `<f:validateWholeBean>` (when OmniFaces is not available):
@@ -168,6 +168,7 @@ Validators run AFTER successful conversion. Multiple validators on a single comp
   </h:form>
   ```
   - MUST be placed as the **last child** of `<h:form>`; the implementation may throw a runtime exception if misplaced.
+  - Requires the context parameter `jakarta.faces.validator.ENABLE_VALIDATE_WHOLE_BEAN` set to `true` in `web.xml`. Without it the tag does nothing: no message, no failed validation, and the invalid bean reaches the action method.
 
 ## Custom Validators
 
