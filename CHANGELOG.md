@@ -9,6 +9,8 @@
 ### Rules — Changed
 - JSTL versus `rendered` is no longer "never JSTL for conditional rendering": JSTL fits a condition on data which is known at view build time and stays the same for the view, such as request parameters or the logged-in user; `rendered` fits data which changes during the request or between ajax requests.
 - OmniFaces 5.0+ has its EL functions in the `omnifaces` namespace with the `o` prefix. The `of` prefix and the `http://omnifaces.org/functions` namespace belong to OmniFaces 4.x and older; 5.x still registers them as deprecated.
+- A `UISelectMany` bound to a `Collection` needs no converter since JSF 2.3 (spec issue 1422). Faces turns the available items into strings as during render response, using a `forClass` converter if any and else `toString()`, and adds each item which matches a submitted value. `<o:genericEnumConverter>` is therefore only needed on JSF 2.0-2.2, and `<o:selectItemsConverter>` is redundant on a `Collection`, but harmless. An array still needs a converter.
+- `<o:selectItemsConverter>` needs a `toString()` which uniquely identifies the item. Without one, a list reloaded on the postback matches nothing, and a `UISelectOne` silently gets `null`. `equals()`/`hashCode()` are needed to render a preselected value from another query as selected.
 
 ### faces-review — Added
 - Report EL printed as is into the body of `<script>`, `<style>`, `<h:outputScript>` or `<h:outputStylesheet>` as an error. `#{o:toJson()}`, `#{o:escapeJS()}` inside a string literal, and a number or boolean property are exempt.

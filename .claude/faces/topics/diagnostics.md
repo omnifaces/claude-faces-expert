@@ -90,7 +90,7 @@ Symptom: `Validation Error: Value is not valid` on `UISelectOne`/`UISelectMany` 
    Implement both on the value object.
 2. **List changed between render and postback**: Use `@ViewScoped` to preserve the select items list.
 3. **Broken converter**: `getAsObject()` must return the correct type and match an item in the list.
-4. **Missing converter**: Complex objects (not String/Number) require a `@FacesConverter`.
+4. **Missing converter**: Complex objects (not String/Number) require a converter on `UISelectOne` and on a `UISelectMany` bound to an array. A `UISelectMany` bound to a `Collection` needs none since JSF 2.3, given a `toString()` which uniquely identifies the item.
 5. **Non-symmetric conversion**: `getAsObject(getAsString(x)).equals(x)` must be true.
 6. **Null handling**: Handle null/empty explicitly in the converter.
 7. **Custom collection type**: Use standard collections (`ArrayList`, `LinkedHashSet`) as backing property, not `List.of()`, `Arrays.asList()`, `Stream.toList()`, or custom types.
