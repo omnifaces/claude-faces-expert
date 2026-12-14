@@ -1,6 +1,6 @@
 # Conversion and Validation
 
-*Version 1.10.2*
+*Version 1.11.0*
 
 Conversion and validation are central to the Faces MVC lifecycle.
 Converters transform between String (HTTP) and Object (model); validators enforce business rules on the converted value.

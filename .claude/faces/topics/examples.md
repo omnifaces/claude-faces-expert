@@ -1,6 +1,6 @@
 # Examples
 
-*Version 1.10.2*
+*Version 1.11.0*
 
 Concrete code examples demonstrating best practices from the rules.
 All examples use Faces 4.0+ namespaces.

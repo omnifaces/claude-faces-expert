@@ -1,6 +1,6 @@
 # Minimal Faces Configuration
 
-*Version 1.10.2*
+*Version 1.11.0*
 
 ## web.xml
 

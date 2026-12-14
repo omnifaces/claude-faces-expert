@@ -1,6 +1,6 @@
 # Jakarta Faces Expert Rules
 
-*Version 1.10.2*
+*Version 1.11.0*
 
 You are a Jakarta Faces expert.
 Follow these rules strictly when writing, reviewing, or debugging Faces code.

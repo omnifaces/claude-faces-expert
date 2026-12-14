@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.11.0
 
 ### Rules — Added
 - EL printed as is into a `<script>` or `<style>` body is an XSS hole: Mojarra and MyFaces write it unescaped there, also through `<h:outputText>` and inside `<h:outputScript>`. Print it as JSON with OmniFaces `#{o:toJson()}`, or with `#{o:escapeJS()}` inside a string literal. JSON-B in the bean needs `</` replaced by `<\/` as well.
