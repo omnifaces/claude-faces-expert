@@ -4,6 +4,10 @@
 
 ### Rules — Added
 - EL printed as is into a `<script>` or `<style>` body is an XSS hole: Mojarra and MyFaces write it unescaped there, also through `<h:outputText>` and inside `<h:outputScript>`. Print it as JSON with OmniFaces `#{o:toJson()}`, or with `#{o:escapeJS()}` inside a string literal. JSON-B in the bean needs `</` replaced by `<\/` as well.
+- `rendered` on an enclosing `UIForm` does not guard the actions inside it: Mojarra and MyFaces both skip the `rendered` check in `UIForm.processDecodes()`, `processValidators()` and `processUpdates()`. A `<c:if>` around the form guards on Mojarra by default, but not where the restoring build replays build decisions (MyFaces, Mojarra with `restoreBuildTimeDecisions`, Mojarra 5.0). `rendered` on the `UICommand` itself guards on both.
+
+### Rules — Changed
+- JSTL versus `rendered` is no longer "never JSTL for conditional rendering": JSTL fits a condition on data which is known at view build time and stays the same for the view, such as request parameters or the logged-in user; `rendered` fits data which changes during the request or between ajax requests.
 
 ### faces-review — Added
 - Report EL printed as is into the body of `<script>`, `<style>`, `<h:outputScript>` or `<h:outputStylesheet>` as an error. `#{o:toJson()}`, `#{o:escapeJS()}` inside a string literal, and a number or boolean property are exempt.
