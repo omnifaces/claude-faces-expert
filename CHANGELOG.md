@@ -8,6 +8,7 @@
 
 ### Rules — Changed
 - JSTL versus `rendered` is no longer "never JSTL for conditional rendering": JSTL fits a condition on data which is known at view build time and stays the same for the view, such as request parameters or the logged-in user; `rendered` fits data which changes during the request or between ajax requests.
+- OmniFaces 5.0+ has its EL functions in the `omnifaces` namespace with the `o` prefix. The `of` prefix and the `http://omnifaces.org/functions` namespace belong to OmniFaces 4.x and older; 5.x still registers them as deprecated.
 
 ### faces-review — Added
 - Report EL printed as is into the body of `<script>`, `<style>`, `<h:outputScript>` or `<h:outputStylesheet>` as an error. `#{o:toJson()}`, `#{o:escapeJS()}` inside a string literal, and a number or boolean property are exempt.
